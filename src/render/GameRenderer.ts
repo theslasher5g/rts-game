@@ -63,16 +63,16 @@ void main() {
 
   // Grading: leicht entsättigt, warm/schmutzig, etwas Kontrast
   float l = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(vec3(l), c, 0.84);
+  c = mix(vec3(l), c, 0.92);
   c = c * vec3(1.03, 1.0, 0.93) + vec3(0.018, 0.014, 0.004);
-  c = (c - 0.5) * 1.07 + 0.5;
+  c = (c - 0.5) * 1.04 + 0.5;
 
   // Vignette
   vec2 d = vUv - 0.5;
-  c *= mix(0.74, 1.0, 1.0 - smoothstep(0.25, 0.85, length(d * vec2(1.0, 0.85)) * 1.15));
+  c *= mix(0.84, 1.0, 1.0 - smoothstep(0.25, 0.85, length(d * vec2(1.0, 0.85)) * 1.15));
   // Scanlines + Körnung (sehr dezent)
-  c *= 1.0 - 0.025 * mod(pix.y, 2.0);
-  c += (hash12(pix + floor(uTime * 20.0) * 17.0) - 0.5) * 0.022;
+  c *= 1.0 - 0.010 * mod(pix.y, 2.0);
+  c += (hash12(pix + floor(uTime * 20.0) * 17.0) - 0.5) * 0.010;
 
   // Farbquantisierung mit 4x4-Bayer-Dithering
   if (uDither > 0.5) {

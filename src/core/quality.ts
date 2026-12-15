@@ -74,7 +74,7 @@ export interface QualityValues {
 export type QualityState = QualityValues & { level: QualityLevel };
 
 const HOCH: QualityValues = {
-  pixelScale: 2, dither: true,
+  pixelScale: 1, dither: true,
   treeBudget: 250000, treeDist: 24, treeBuildMs: 6, treeDensity: 1,
   streetPropDensity: 1, streetPropDist: 9, cityDetailKm: 36, cityFarKm: 1800, villageDist: 110,
   roadPropBudget: 60000, roadPropDist: 15, roadRibbonDist: 38, roadMaxTiles: 150, bridgeDist: 60, siteModelKm: 75,

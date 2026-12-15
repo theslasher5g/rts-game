@@ -15,7 +15,7 @@ const CONTROLS: Control[] = [
   { kind: 'range', key: 'heightExaggeration', label: 'Höhenüberhöhung', desc: 'Vertikale Skalierung des Geländes', min: 1, max: 15, step: 0.5, fmt: (v) => `${v.toFixed(1)}×` },
   { kind: 'range', key: 'pixelScale', label: 'Pixelgröße', desc: 'Interne Auflösung = Bildschirm / Wert', min: 1, max: 4, step: 1, fmt: (v) => `${v}` },
   { kind: 'bool', key: 'dithering', label: 'Dithering', desc: 'Bayer-Raster + Farbquantisierung' },
-  { kind: 'range', key: 'colorBits', label: 'Farbtiefe', desc: 'Bits pro Farbkanal (PS2 ≈ 5)', min: 4, max: 8, step: 1, fmt: (v) => `${v} Bit` },
+  { kind: 'range', key: 'colorBits', label: 'Farbtiefe', desc: 'Bits pro Farbkanal (PS2 ≈ 5, Standard 7 = dezent)', min: 4, max: 8, step: 1, fmt: (v) => `${v} Bit` },
   { kind: 'range', key: 'politicalOverlay', label: 'Politische Färbung', desc: '0 = reines Gelände', min: 0, max: 1, step: 0.05, fmt: (v) => `${Math.round(v * 100)}%` },
   { kind: 'bool', key: 'allowRotation', label: 'Kamerarotation', desc: 'Q/E und mittlere Maustaste' },
   { kind: 'bool', key: 'edgeScroll', label: 'Randscrollen', desc: 'Kamera am Bildschirmrand bewegen' },

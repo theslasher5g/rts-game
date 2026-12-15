@@ -24,7 +24,13 @@ export const PRICE: Record<string, number> = {
  * Einzelfahrzeuge: Die Preise oben galten für einen ganzen Zug (n Fahrzeuge); je Fahrzeug = Preis / n (min. 2 Fässer).
  * Ausnahme Tankwagen: Ladung 120 Fässer gilt jetzt je Wagen, daher nicht auf 1/3 gesenkt (12 statt 25).
  */
-for (const [id, n] of Object.entries(PER_VEHICLE_SCALE)) if (PRICE[id] !== undefined) PRICE[id] = Math.max(2, Math.round(PRICE[id] / n));
+/** Produktionsdauer bemisst sich am Preis des ursprünglichen Zugs (Einzelfahrzeuge sonst fast so schnell wie Infanterie) */
+const BUILD_PRICE: Record<string, number> = {};
+for (const [id, n] of Object.entries(PER_VEHICLE_SCALE)) {
+  if (PRICE[id] === undefined) continue;
+  BUILD_PRICE[id] = PRICE[id] / Math.sqrt(n);
+  PRICE[id] = Math.max(2, Math.round(PRICE[id] / n));
+}
 PRICE.tanker_truck = 12;
 
 export function priceOf(typeId: string): number {
@@ -33,7 +39,7 @@ export function priceOf(typeId: string): number {
 
 /** Produktionsdauer in Spielstunden */
 export function hoursOf(typeId: string): number {
-  return Math.max(0.5, Math.round((0.4 + 0.045 * priceOf(typeId)) * 10) / 10);
+  return Math.max(0.5, Math.round((0.4 + 0.045 * (BUILD_PRICE[typeId] ?? priceOf(typeId))) * 10) / 10);
 }
 
 /** Nachversorgung: voller Munitionssatz kostet 7 % des Einheitenpreises, voller Tank 4 % (Fässer) */

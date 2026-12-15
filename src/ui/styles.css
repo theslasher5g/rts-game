@@ -289,6 +289,7 @@ button, input, select { font-family: var(--font); }
   text-align: center;
   pointer-events: none !important;
   white-space: nowrap;
+  line-height: 1.35;
 }
 .mm-title h1 {
   margin: 0;
@@ -300,13 +301,13 @@ button, input, select { font-family: var(--font); }
   text-shadow: 0 0 20px rgba(227, 165, 52, 0.35), 3px 3px 0 #000, -1px -1px 0 #000;
 }
 .mm-title .mm-sub {
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--text);
   letter-spacing: 0.2em;
   font-size: 13px;
   text-shadow: 1px 1px 0 #000, 0 0 6px #000;
 }
-.mm-title .mm-ver { margin-top: 2px; color: var(--dim); font-size: 10px; letter-spacing: 0.3em; text-shadow: 1px 1px 0 #000; }
+.mm-title .mm-ver { margin-top: 4px; color: var(--dim); font-size: 10px; letter-spacing: 0.3em; text-shadow: 1px 1px 0 #000; }
 
 .mm-left {
   position: absolute;
