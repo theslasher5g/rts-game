@@ -36,7 +36,7 @@ export const CAMPAIGN: MissionDef[] = [
     blurb: 'Kronländische Kolonnen rollen über die Straßen. Sprenge eine Brücke und halte die Linie.',
     briefing: [
       'LAGE: Kronländische Panzerkolonnen marschieren auf der Hauptstraße nach Westen. Sie sind auf Brücken angewiesen.',
-      'AUFTRAG: Sprenge mindestens eine Brücke zwischen den Fronten und vernichte 10 Feindfahrzeuge.',
+      'AUFTRAG: Sprenge mindestens eine Brücke zwischen den Fronten und vernichte 10 Feindeinheiten.',
       'AUFTRAG: Dein Hauptquartier darf nicht fallen. Optional: baue drei Stellungen.',
       'HINWEIS: Pioniere sprengen Brücken (J) und reparieren sie (L). Sprenge erst, wenn der Feind sie erreicht – deine eigenen Konvois brauchen sie auch.',
     ],
@@ -123,7 +123,7 @@ export const CAMPAIGN: MissionDef[] = [
       barrels: 600, enemyStrength: 0.7,
       extraUnits: [{ typeId: 'mbt_medium', count: 3, near: 'hq' }, { typeId: 'at_team', count: 4, near: 'hq' }, { typeId: 'inf_squad', count: 4, near: 'hq' }, { typeId: 'engineer_squad', count: 2, near: 'hq' }],
     },
-    ai: { difficulty: 'schwer' },
+    ai: { difficulty: 'mittel' },
     objectives: [
       { id: 'survive', kind: 'surviveUntil', hours: 8, text: 'Halte Valdorn 8 Stunden' },
       { id: 'capital', kind: 'keepCity', city: 'ownCapital', text: 'Verliere die Hauptstadt nicht' },
