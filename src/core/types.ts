@@ -118,7 +118,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heightExaggeration: 6,
   pixelScale: 2,
   dithering: true,
-  colorBits: 5,
+  colorBits: 7,
   politicalOverlay: 0.45,
   allowRotation: true,
   edgeScroll: true,
